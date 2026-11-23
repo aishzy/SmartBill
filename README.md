@@ -1,2 +1,2 @@
-# CSF3034-SmartBill
-CSF 3034 Programming - Individual Assignment
+# CSF 3034 Programming - Individual Assignment 
+SmartBill - Utility Billing and Usage Monitor
