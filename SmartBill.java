@@ -65,10 +65,17 @@ public class SmartBill {
                     default:
                         System.out.println("Invalid menu choice.");
                 }
-            } 
-            while (choice != 5) {
-                input.close();
-            }
+            } while (choice != 5);
+            input.close();
+        }
+
+        public static void displayMenu() {
+            System.out.println("\n===== SmartBill =====");
+            System.out.println("1. Register Tenant");
+            System.out.println("2. Record Utility Usage");
+            System.out.println("3. Calculate monthly bill");
+            System.out.println("4. Display Summary");
+            System.out.println("5. Exit");
         }
     }
 }
