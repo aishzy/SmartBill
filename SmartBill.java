@@ -1,118 +1,144 @@
+/**
+ * 
+ * SmartBill - Utility Billin & Usage Monitor 
+ * 
+ * Personal parameters: P1 = 6, P2 = 3
+ * 
+ */
+
 import java.util.Scanner;
+
 
 public class SmartBill {
 
+    private static final int P1 = 6;
+    private static final int P2 = 3;
+    private static final int MAX_TENANTS = 10;
+
+    private static final double ELECTRICITY_TIER_LIMIT = 200 + (P1 * 10);
+    private static final double ELECTRICITY_RATE_1 = 0.50;
+    private static final double ELECTRICITY_RATE_2 = 0.75;
+    private static final double WATER_RATE = 1.20;
+    private static final double INTERNET_RATE = 89.00;
+
+    // The same index in each array belongs to the same tenant.
+    private static final String[] tenantNames = new String[MAX_TENANTS];
+    private static final String[] tenantAddresses = new String[MAX_TENANTS];
+    private static final String[] tenantPhones = new String[MAX_TENANTS];
+    private static final double[] electricityUsage = new double[MAX_TENANTS];
+    private static final double[] waterUsage = new double[MAX_TENANTS];
+    private static final boolean[] isLate = new boolean[MAX_TENANTS];
+    private static final double[] totalBills = new double[MAX_TENANTS];
+
+    private static int tenantCount = 0;
+    private static final Scanner input = new Scanner(System.in);
+
     public static void main(String[] args) {
-        
-        // Personal parameters
-        static final int P1 = 6;
-        static final int P2 = 3;
+        int choice;
 
-        // System settings 
-        static final int MAX_TENANTS = 10;
-        static final double ELECTRICITY_TIER_LIMIT = 200 + (P1 * 10);
+        do {
+            displayMenu();
+            System.out.print("Enter your choice: ");
+            choice = input.nextInt();
+            input.nextLine(); // Consume the newline after the number.
 
-        // Proposed rates 
-        static final double ELECTRICITY_RATE_1 = 0.50;
-        static final double ELECTRICITY_RATE_2 = 0.75;
-        static final double WATER_RATE = 1.20;
-        static final double INTERNET_RATE = 89.00;
+            switch (choice) {
+                case 1:
+                    registerTenant();
+                    break;
+                case 2:
+                    recordUsage();
+                    break;
+                case 3:
+                    // TODO: Select tenant and calculate their bills
+                    calculateBill();
+                    break;
+                case 4:
+                    displaySummary();
+                    break;
+                case 5:
+                    generateBillingStatement();
+                    break;
+                case 6:
+                    System.out.println("Exiting SmartBill...");
 
-        // Parallel arrays: index i represents one tenant 
-        static String[] tenantNames = new String[MAX_TENANTS];
-        static String[] tenantAddresses = new String[MAX_TENANTS];
-        static String[] tenantPhones = new String[MAX_TENANTS];
+                default:
+                    System.out.println("Invalid menu choice.");
+            }
+        } while (choice != 5);
 
-        static double[] electricityUsage = new Double[MAX_TENANTS];
-        static double[] waterUsage = new Double[MAX_TENANTS];
-        static boolean[] isLate = new boolean[MAX_TENANTS];
-        static double[] totalBills = new Double[MAX_TENANTS];
+        input.close();
+    }
 
-        static int tenantCount = 0;
+    
+    private static void displayMenu() {
+        System.out.println("\n===== SmartBill =====");
+        System.out.println("1. Register Tenant");
+        System.out.println("2. Record Utility Usage");
+        System.out.println("3. Calculate Monthly Bill");
+        System.out.println("4. Display Summary");
+        System.out.println("5. Generate Billing Statement");
+        System.out.println("6. Exit")
+    }
 
-        static Scanner input = new Scanner(System.in);
+    private static void registerTenant() {
+        // TODO:
+        // 1. Check Whether tenantCount has reached MAX_TENANTS.
+        // 2. Ask for tenant's name, address, and phone.
+        // 3. Store the values at index tenantCount.
+        // 4. Increase tenantCount by 1.
+    }
 
-        public static void main(String[] args) {
-            int choice;
+    private static void recordUsage() {
+        // TODO:
+        // 1. Display registered tenants.
+        // 2. Ask which tenant's usage to record.
+        // 3. Store the electricity and water usage at tenant's array index.
+        // 4. Ask whether the tenant is late for payment.
+    }
 
-            do {
-                displayMenu();
-                System.out.println("Enter your choice: ");
-                choice = input.nextInt();
-                input.nextLine(); // consume newLine
-
-                switch (choice) {
-                    case 1:
-                        registerTenant();
-                        break;
-                    
-                    case 2:
-                        recordUsage();
-                        break;
-                    
-                    case 3:
-                        // TODO: select tenant and calculate their bills 
-                        break;
-                    
-                    case 4:
-                        displaySummary();
-                        break;
-                    
-                    case 5:
-                        System.out.println("Existing SmartBill...");
-                        break;
-                    
-                    default:
-                        System.out.println("Invalid menu choice.");
-                }
-            } while (choice != 5);
-            input.close();
+    /**
+     * Calculates electricity charges progressively: only usage above the
+     * personalized tier limit is charged at the higher rate.
+     */
+    public static double calculateElectricity(double kWh) {
+        if (kWh < 0) {
+            throw new IllegalArgumentException("Electricity usage cannot be negative.");
         }
 
-        public static void displayMenu() {
-            System.out.println("\n===== SmartBill =====");
-            System.out.println("1. Register Tenant");
-            System.out.println("2. Record Utility Usage");
-            System.out.println("3. Calculate monthly bill");
-            System.out.println("4. Display Summary");
-            System.out.println("5. Exit");
+        if (kWh <= ELECTRICITY_TIER_LIMIT) {
+            return kWh * ELECTRICITY_RATE_1;
         }
 
-        public static void registerTenant() {
-            // TODO: 
-            // 1. Check whether tenantCount has reached MAX_TENANTS
-            // 2. Ask for tenant's name, address, and phone.
-            // 3. Increase tenantCount by 1.
-        }
+        double firstTierCharge = ELECTRICITY_TIER_LIMIT * ELECTRICITY_RATE_1;
+        double secondTierUsage = kWh - ELECTRICITY_TIER_LIMIT;
+        return firstTierCharge + (secondTierUsage * ELECTRICITY_RATE_2);
+    }
 
-        public static void recordUsage() {
-            // TODO:
-            // 1. Display registered tenants.
-            // 2. Ask which tenant's usage to record.
-            // 3. Store electricity and water usage at that tenant's array index.
-            // 4. Ask whether the tenant is late.
-        }
+    public static double calculateWater(double cubicMetres) {
+        // TODO: Calculate water charge.
+        // Return the calculated amount.
+        return 0.0;
+    }
 
-        public static double CalculateElectricity(double kWh) {
-            // TODO: Calculate water charge.
-            // Return the calculated amount.
-            return 0.0;
-        }
+    private static double calculateBill(int tenantIndex) {
+        // TODO:
+        // 1. Calculate electricity and water charges.
+        // 2. Add internet charge.
+        // 3. Apply the proposed discount, if eligible.
+        // 4. Apply the P2% late surcharge if isLate[tenantIndex] is true.
+        // 5. Store and return the final bill.
+        return 0.0;
+    }
 
-        public static double CalculateBill(int tenantIndex) {
-            // TODO:
-            // 1. Calculate electricity and water charges.
-            // 2. Add internet charge.
-            // 3. Apply the proposed discount, if eligible.
-            // 4. Apply the P2% late surchage if isLate[tenantIndex] is true.
-            // 5. Store and return the final bill.
-            return 0.0;
-        }
+    private static void displaySummary() {
+       // TODO:
+       // Display each tenant's recorded usage and bill.
+       // Calculate total electricity, water, and revenue.
+    }
 
-        public static void displaySummary() {
-            // TODO:
-            // Display each tenant's recorded usage and bill.
-            // Calculate total electricity, water, and revenue.
-        }
+    private static void generateBillingStatement() {
+        // TODO: 
+        // Generate each tenant's billing statements
     }
 }
