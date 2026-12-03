@@ -77,5 +77,42 @@ public class SmartBill {
             System.out.println("4. Display Summary");
             System.out.println("5. Exit");
         }
+
+        public static void registerTenant() {
+            // TODO: 
+            // 1. Check whether tenantCount has reached MAX_TENANTS
+            // 2. Ask for tenant's name, address, and phone.
+            // 3. Increase tenantCount by 1.
+        }
+
+        public static void recordUsage() {
+            // TODO:
+            // 1. Display registered tenants.
+            // 2. Ask which tenant's usage to record.
+            // 3. Store electricity and water usage at that tenant's array index.
+            // 4. Ask whether the tenant is late.
+        }
+
+        public static double CalculateElectricity(double kWh) {
+            // TODO: Calculate water charge.
+            // Return the calculated amount.
+            return 0.0;
+        }
+
+        public static double CalculateBill(int tenantIndex) {
+            // TODO:
+            // 1. Calculate electricity and water charges.
+            // 2. Add internet charge.
+            // 3. Apply the proposed discount, if eligible.
+            // 4. Apply the P2% late surchage if isLate[tenantIndex] is true.
+            // 5. Store and return the final bill.
+            return 0.0;
+        }
+
+        public static void displaySummary() {
+            // TODO:
+            // Display each tenant's recorded usage and bill.
+            // Calculate total electricity, water, and revenue.
+        }
     }
 }
