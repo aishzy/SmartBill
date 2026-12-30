@@ -1,12 +1,14 @@
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Scanner;
 
 /**
  * SmartBill keeps track of tenants' utility use and monthly bills.
  *
- * P1 and P2 are the personal values used in the assignment.
+ * Personal parameters: P1 = 6 and P2 = 3.
  */
 
 public class SmartBill {
@@ -17,6 +19,9 @@ public class SmartBill {
 
     // Billing settings. Change these values here to update the rates.
     private static final int MAX_TENANTS = 10;
+   
+    // Keep the ten-tenant aggregate finite, including the late surcharge.
+    private static final double MAX_USAGE = Double.MAX_VALUE / (MAX_TENANTS * 4.0);
     private static final double ELECTRICITY_TIER_LIMIT = 200 + (P1 * 10);
     private static final double ELECTRICITY_RATE_1 = 0.50;
     private static final double ELECTRICITY_RATE_2 = 0.75;
@@ -46,7 +51,7 @@ public class SmartBill {
         // Keep showing the menu until the user chooses option 6.
         do {
             displayMenu();
-            choice = readInteger("Enter your choice: ");
+            choice = readMenuChoice();
 
             switch (choice) {
                 case 1:
@@ -63,9 +68,9 @@ public class SmartBill {
                     break;
                 case 5:
                     try {
-                        generateBillingStatement();
+                        generateReports();
                     } catch (IOException exception) {
-                        System.out.println("Could not save the statement file: "
+                        System.out.println("Could not save the billing reports: "
                                 + exception.getMessage());
                     }
                     break;
@@ -81,13 +86,14 @@ public class SmartBill {
     }
 
     private static void displayMenu() {
-        System.out.println("\n===== SmartBill =====");
+        System.out.println("\n========= SmartBill =========");
         System.out.println("1. Register Tenant");
         System.out.println("2. Record Utility Usage");
         System.out.println("3. Calculate Monthly Bill");
         System.out.println("4. Display Summary");
-        System.out.println("5. Generate Billing Statement");
+        System.out.println("5. Generate Billing Reports");
         System.out.println("6. Exit");
+        System.out.println("===============================");
     }
 
     private static void registerTenant() {
@@ -98,13 +104,31 @@ public class SmartBill {
         }
 
         System.out.println("\nRegister Tenant");
-        // Store this tenant's details in the next free position in each array.
-        tenantNames[tenantCount] = readText("Name: ");
-        tenantAddresses[tenantCount] = readText("Address: ");
-        tenantPhones[tenantCount] = readText("Phone: ");
+        String name = readText("Name: ");
+        String address = readText("Address: ");
+        String phone = readText("Phone: ");
+        if (isDuplicateTenant(name, address, phone)) {
+            System.out.println("That tenant is already registered. No record was added.");
+            return;
+        }
+
+        tenantNames[tenantCount] = name;
+        tenantAddresses[tenantCount] = address;
+        tenantPhones[tenantCount] = phone;
         System.out.println("Registered tenant #" + (tenantCount + 1) + ": "
                 + tenantNames[tenantCount]);
         tenantCount++;
+    }
+
+    private static boolean isDuplicateTenant(String name, String address, String phone) {
+        for (int i = 0; i < tenantCount; i++) {
+            if (tenantNames[i].equalsIgnoreCase(name)
+                    && tenantAddresses[i].equalsIgnoreCase(address)
+                    && tenantPhones[i].equalsIgnoreCase(phone)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void recordUsage() {
@@ -244,20 +268,29 @@ public class SmartBill {
         System.out.printf("Total revenue (recorded usage): RM%.2f%n", totalRevenue);
     }
 
-    private static void generateBillingStatement() throws IOException {
+    private static void generateReports() throws IOException {
         if (tenantCount == 0) {
-            System.out.println("No tenants are registered; no statement file was created.");
+            System.out.println("No tenants are registered; no report files were created.");
             return;
         }
 
+        generateBillingStatements();
+        generateBuildingSummary();
+        System.out.println("Billing statements saved to SmartBill_Statements.txt.");
+        System.out.println("Building summary saved to SmartBill_Summary.txt.");
+    }
+
+    private static void generateBillingStatements() throws IOException {
         int statementsWritten = 0;
 
-        // The file is created in the folder where SmartBill is run.
         try (BufferedWriter writer = new BufferedWriter(
                 new FileWriter("SmartBill_Statements.txt"))) {
             writer.write("SMARTBILL - MONTHLY UTILITY STATEMENTS");
             writer.newLine();
-            writer.write("Electricity tier limit: " + (int) ELECTRICITY_TIER_LIMIT + " kWh");
+            writer.write("P1: " + P1 + " | P2: " + P2);
+            writer.newLine();
+            writer.write("Electricity tier limit: " + (int) ELECTRICITY_TIER_LIMIT
+                    + " kWh | Late surcharge: " + P2 + "%");
             writer.newLine();
             writer.newLine();
 
@@ -297,8 +330,52 @@ public class SmartBill {
             }
         }
 
-        System.out.println("Wrote " + statementsWritten
-                + " statement(s) to SmartBill_Statements.txt.");
+        System.out.println("Wrote " + statementsWritten + " statement(s).");
+    }
+
+    private static void generateBuildingSummary() throws IOException {
+        double totalElectricity = 0;
+        double totalWater = 0;
+        double totalRevenue = 0;
+
+        try (BufferedWriter writer = new BufferedWriter(
+                new FileWriter("SmartBill_Summary.txt"))) {
+            writer.write("SMARTBILL - MONTHLY BUILDING SUMMARY");
+            writer.newLine();
+            writer.write("P1: " + P1 + " | P2: " + P2);
+            writer.newLine();
+            writer.write("Electricity tier limit: " + (int) ELECTRICITY_TIER_LIMIT + " kWh");
+            writer.newLine();
+            writer.write("Registered tenants: " + tenantCount);
+            writer.newLine();
+            writer.newLine();
+
+            for (int i = 0; i < tenantCount; i++) {
+                writer.write((i + 1) + ". " + tenantNames[i] + " | ");
+                if (usageRecorded[i]) {
+                    double bill = calculateTenantBill(i);
+                    totalElectricity += electricityUsage[i];
+                    totalWater += waterUsage[i];
+                    totalRevenue += bill;
+                    writer.write(String.format(
+                            "Electricity %.2f kWh | Water %.2f m^3 | Bill RM%.2f",
+                            electricityUsage[i], waterUsage[i], bill));
+                } else {
+                    writer.write("Usage not recorded | Bill not calculated");
+                }
+                writer.newLine();
+            }
+
+            writer.newLine();
+            writer.write(String.format("Total electricity usage: %.2f kWh",
+                    totalElectricity));
+            writer.newLine();
+            writer.write(String.format("Total water usage: %.2f m^3", totalWater));
+            writer.newLine();
+            writer.write(String.format("Total revenue (recorded usage): RM%.2f",
+                    totalRevenue));
+            writer.newLine();
+        }
     }
 
     private static int selectTenant() {
@@ -321,8 +398,24 @@ public class SmartBill {
     }
 
     private static String readText(String prompt) {
-        System.out.print(prompt);
-        return input.nextLine().trim();
+        while (true) {
+            System.out.print(prompt);
+            String value = input.nextLine().trim();
+            if (!value.isEmpty()) {
+                return value;
+            }
+            System.out.println("This field cannot be blank.");
+        }
+    }
+
+    private static int readMenuChoice() {
+        while (true) {
+            int choice = readInteger("Enter your choice: ");
+            if (choice >= 1 && choice <= 6) {
+                return choice;
+            }
+            System.out.println("Choose a number from 1 to 6.");
+        }
     }
 
     private static int readInteger(String prompt) {
@@ -344,13 +437,13 @@ public class SmartBill {
             String value = input.nextLine().trim();
             try {
                 double number = Double.parseDouble(value);
-                if (Double.isFinite(number) && number >= 0) {
+                if (Double.isFinite(number) && number >= 0 && number <= MAX_USAGE) {
                     return number;
                 }
             } catch (NumberFormatException exception) {
                 // Show the same helpful message for text that is not a number.
             }
-            System.out.println("Enter a valid non-negative number.");
+            System.out.println("Enter a finite, non-negative usage within the supported range.");
         }
     }
 
@@ -368,13 +461,16 @@ public class SmartBill {
     }
 
     private static void requireNonNegative(double value, String label) {
-        if (!Double.isFinite(value) || value < 0) {
-            throw new IllegalArgumentException(label + " must be a non-negative number.");
+        if (!Double.isFinite(value) || value < 0 || value > MAX_USAGE) {
+            throw new IllegalArgumentException(
+                    label + " must be within the supported non-negative range.");
         }
     }
 
     // Round money to two decimal places before displaying or saving it.
     private static double roundCurrency(double amount) {
-        return Math.round(amount * 100.0) / 100.0;
+        return BigDecimal.valueOf(amount)
+                .setScale(2, RoundingMode.HALF_UP)
+                .doubleValue();
     }
 }

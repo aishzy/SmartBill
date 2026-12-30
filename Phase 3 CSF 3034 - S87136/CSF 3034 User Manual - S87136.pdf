@@ -1,0 +1,103 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3613 >>
+stream
+q 0.120 0.220 0.370 rg BT /F2 19.0 Tf 1 0 0 1 42.0 798.0 Tm (SmartBill User Manual) Tj ET Q
+q 0.320 0.360 0.410 rg BT /F1 9.0 Tf 1 0 0 1 42.0 778.0 Tm (CSF 3034 | Phase 3 | S87136) Tj ET Q
+q 0.55 G 0.5 w 42.0 766.0 m 553.0 766.0 l S Q
+q 0.400 0.400 0.400 rg BT /F1 8.0 Tf 1 0 0 1 510.0 23.0 Tm (Page 1) Tj ET Q
+q 0.170 0.290 0.430 rg BT /F2 12.0 Tf 1 0 0 1 42.0 731.0 Tm (1. What SmartBill does) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 711.0 Tm (SmartBill is a console program for maintaining monthly utility usage and bills for up to 10) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 697.0 Tm (tenants. It uses parallel arrays and keeps tenant records only while the program is running;) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 683.0 Tm (closing the program clears the records.) Tj ET Q
+q 0.170 0.290 0.430 rg BT /F2 12.0 Tf 1 0 0 1 42.0 653.0 Tm (2. Start the program) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 633.0 Tm (Install Java 8 or later. In the folder containing SmartBill.java, compile with: javac -Xlint:all) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 619.0 Tm (SmartBill.java SmartBillTest.java. Run the calculation checks with: java SmartBillTest. Start the) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 605.0 Tm (application with: java SmartBill.) Tj ET Q
+q 0.170 0.290 0.430 rg BT /F2 12.0 Tf 1 0 0 1 42.0 575.0 Tm (3. Menu options) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 555.0 Tm (- 1 - Register Tenant: enter a non-blank name, address, and phone. A repeated full) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 541.0 Tm (name/address/phone record is refused. Up to 10 tenant records can be stored.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 524.0 Tm (- 2 - Record Utility Usage: choose a tenant, enter electricity in kWh and water in m^3, and answer) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 510.0 Tm (y/n for late payment. Numeric entries must be finite and non-negative; invalid values are rejected) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 496.0 Tm (and requested again.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 479.0 Tm (- 3 - Calculate Monthly Bill: choose a tenant with a recorded reading to view each charge,) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 465.0 Tm (discount, late fee, and total due.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 448.0 Tm (- 4 - Display Summary: list each tenant and summarize recorded usage and bills. Tenants without) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 434.0 Tm (readings are listed without a bill.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 417.0 Tm (- 5 - Generate Billing Statement: write the two report files described on page 2. Existing files) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 403.0 Tm (in the current folder are replaced.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 386.0 Tm (- 6 - Exit: close the application.) Tj ET Q
+q 0.170 0.290 0.430 rg BT /F2 12.0 Tf 1 0 0 1 42.0 356.0 Tm (4. Input recovery) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 336.0 Tm (Text fields cannot be blank. Non-numeric values, NaN, infinity, negative usage, and values beyond) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 322.0 Tm (the supported numeric range are rejected without being stored. Menu and tenant numbers outside) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 308.0 Tm (their displayed ranges are requested again.) Tj ET Q
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3610 >>
+stream
+q 0.120 0.220 0.370 rg BT /F2 19.0 Tf 1 0 0 1 42.0 798.0 Tm (SmartBill User Manual) Tj ET Q
+q 0.320 0.360 0.410 rg BT /F1 9.0 Tf 1 0 0 1 42.0 778.0 Tm (CSF 3034 | Phase 3 | S87136) Tj ET Q
+q 0.55 G 0.5 w 42.0 766.0 m 553.0 766.0 l S Q
+q 0.400 0.400 0.400 rg BT /F1 8.0 Tf 1 0 0 1 510.0 23.0 Tm (Page 2) Tj ET Q
+q 0.170 0.290 0.430 rg BT /F2 12.0 Tf 1 0 0 1 42.0 731.0 Tm (5. Billing rules) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 711.0 Tm (Personal parameters: P1 = 6 and P2 = 3. The first electricity tier ends at 200 + \(P1 x 10\) = 260) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 697.0 Tm (kWh. Electricity is RM0.50/kWh through 260 kWh, then RM0.75/kWh for each additional kWh. Water is) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 683.0 Tm (RM1.20/m^3 and internet is a fixed RM89.00 monthly charge.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 666.0 Tm (If electricity usage is at most 100 kWh AND water usage is at most 10 m^3, subtract 5% of the) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 652.0 Tm (utility-plus-internet subtotal. Otherwise there is no discount. If late payment is selected, add) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 638.0 Tm (P2% \(3%\) of the discounted subtotal. Currency is rounded to two decimal places using HALF_UP) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 624.0 Tm (rounding.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 607.0 Tm (Example: 90 kWh, 8 m^3, late. Electricity RM45.00 + water RM9.60 + internet RM89.00 = RM143.60.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 593.0 Tm (Discount = RM7.18, leaving RM136.42. Late surcharge = RM4.09. Total due = RM140.51.) Tj ET Q
+q 0.170 0.290 0.430 rg BT /F2 12.0 Tf 1 0 0 1 42.0 563.0 Tm (6. Generated files) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 543.0 Tm (- SmartBill_Statements.txt contains one billing breakdown for each tenant with recorded usage,) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 529.0 Tm (including contact details, utility charges, discount, surcharge, and total due.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 512.0 Tm (- SmartBill_Summary.txt lists all registered tenants, their recorded usage and bills \(or) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 498.0 Tm (missing-usage status\), total electricity, total water, and revenue for recorded readings.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 481.0 Tm (Both reports identify P1/P2 and are created in the folder from which SmartBill is run. File-write) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.2 Tf 1 0 0 1 42.0 467.0 Tm (errors are displayed in the console.) Tj ET Q
+q 0.170 0.290 0.430 rg BT /F2 12.0 Tf 1 0 0 1 42.0 437.0 Tm (7. Troubleshooting and known limits) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 417.0 Tm (- If the program cannot find a source file, change to the project folder before running) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 403.0 Tm (javac/java.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 386.0 Tm (- If a report cannot be saved, check that the current folder is writable and close any application) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 372.0 Tm (locking the report file.) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 355.0 Tm (- Tenant data is not persisted across restarts. Register tenants and re-enter monthly usage at the) Tj ET Q
+q 0.000 0.000 0.000 rg BT /F1 9.0 Tf 1 0 0 1 48.0 341.0 Tm (start of each new run.) Tj ET Q
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000004073 00000 n 
+0000004209 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+7871
+%%EOF
