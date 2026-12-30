@@ -31,8 +31,10 @@ public class SmartBill {
     private static final double LOW_WATER_USAGE_LIMIT = 10;
     private static final double DISCOUNT_RATE = 0.05;
 
-    // Each tenant uses the same position in every array.
-    // For example, tenantNames[0] and tenantPhones[0] describe the same person.
+    /**
+     * Each tenant uses the same position in every array. 
+     * tenantnames[0] and tenantPhones[0] desribe the same tenant. 
+    */
     private static final String[] tenantNames = new String[MAX_TENANTS];
     private static final String[] tenantAddresses = new String[MAX_TENANTS];
     private static final String[] tenantPhones = new String[MAX_TENANTS];
